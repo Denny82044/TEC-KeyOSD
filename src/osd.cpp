@@ -302,6 +302,9 @@ static void checkGame(HWND hw) {
   if (!on && gameOn && (background || autoStart())) ShowWindow(hw,SW_HIDE);
   gameOn=on;
   syncKeys(false);
+  // the game can cover the overlay while loading, so keep putting it back on top without stealing focus
+  if (on && !editor && IsWindowVisible(hw))
+    SetWindowPos(hw,HWND_TOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);
 }
 
 static void tray(HWND hw, DWORD what) {
