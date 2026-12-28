@@ -169,7 +169,7 @@ static void openEditor(HINSTANCE inst) {
   RECT r={0,0,px(500),px(8*34+50)};
   DWORD style=WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU;
   AdjustWindowRectEx(&r,style,FALSE,WS_EX_TOPMOST);
-  editor=CreateWindowExW(WS_EX_TOPMOST,L"KeyOSDEdit",L"Key OSD - keys",style,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,0,0,inst,0);
+  editor=CreateWindowExW(WS_EX_TOPMOST,L"KeyOSDEdit",L"TE:C KeyOSD - keys",style,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,0,0,inst,0);
   static const wchar_t *names[]={L"Move left",L"Move right",L"Soft drop",L"Hard drop",L"Rotate clockwise",L"Rotate counterclockwise",L"Zone",L"Hold"};
   auto add=[&](const wchar_t *cls,const wchar_t *text,int x,int y,int w,int id){
     HWND c=CreateWindowW(cls,text,WS_CHILD|WS_VISIBLE,px(x),px(y),px(w),px(26),editor,(HMENU)(INT_PTR)id,inst,0);
@@ -252,10 +252,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
   grip=load(17);
   readConfig();
   WNDCLASSW wc={}; wc.lpfnWndProc=proc; wc.hInstance=inst; wc.lpszClassName=L"KeyOSD";
-  wc.hCursor=LoadCursor(0,IDC_ARROW); RegisterClassW(&wc);
+  wc.hCursor=LoadCursor(0,IDC_ARROW); wc.hIcon=LoadIconW(inst,MAKEINTRESOURCEW(1)); RegisterClassW(&wc);
   WNDCLASSW ec={}; ec.lpfnWndProc=editProc; ec.hInstance=inst; ec.lpszClassName=L"KeyOSDEdit";
-  ec.hCursor=wc.hCursor; ec.hbrBackground=(HBRUSH)(COLOR_BTNFACE+1); RegisterClassW(&ec);
-  HWND hw=CreateWindowExW(WS_EX_LAYERED|WS_EX_TOPMOST, L"KeyOSD", L"Key OSD", WS_POPUP, X,Y,W,H, 0,0,inst,0);
+  ec.hCursor=wc.hCursor; ec.hIcon=wc.hIcon; ec.hbrBackground=(HBRUSH)(COLOR_BTNFACE+1); RegisterClassW(&ec);
+  HWND hw=CreateWindowExW(WS_EX_LAYERED|WS_EX_TOPMOST, L"KeyOSD", L"TE:C KeyOSD", WS_POPUP, X,Y,W,H, 0,0,inst,0);
   overlay=hw; ShowWindow(hw,SW_SHOW); draw(hw);
   RegisterHotKey(hw,1,MOD_CONTROL|MOD_ALT,'L');
   SetTimer(hw,1,8,0);

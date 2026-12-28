@@ -15,3 +15,4 @@
 15 RCDATA "icon-hold.png"
 16 RCDATA "icon-hold-pressed.png"
 17 RCDATA "resize.png"
+1 ICON "app.ico"
