@@ -1,4 +1,4 @@
-# KeyOSD
+# TEC-KeyOSD
 
 A standalone key overlay for Windows, made for Tetris Effect: Connected.
 
